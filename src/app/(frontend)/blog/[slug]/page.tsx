@@ -12,8 +12,12 @@ import { buildMetadata } from '../../../../lib/seo'
 type Params = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  const posts = await getPosts(200)
-  return posts.map((p) => ({ slug: p.slug }))
+  try {
+    const posts = await getPosts(200)
+    return posts.map((p) => ({ slug: p.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

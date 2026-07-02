@@ -47,6 +47,9 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URI || 'file:./directpcfix.db',
     },
+    // Dev auto-syncs the schema (push). Production uses committed migrations
+    // (`npm run migrate`), so push stays off there.
+    push: process.env.PAYLOAD_DB_PUSH === 'true' || process.env.NODE_ENV === 'development',
   }),
   sharp,
 })

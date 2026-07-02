@@ -16,8 +16,12 @@ import type { Location } from '../../../../payload-types'
 type Params = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  const locations = await getLocations()
-  return locations.map((l) => ({ slug: l.slug }))
+  try {
+    const locations = await getLocations()
+    return locations.map((l) => ({ slug: l.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

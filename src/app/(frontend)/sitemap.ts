@@ -3,11 +3,15 @@ import { getServices, getLocations, getPosts } from '../../lib/data'
 import { SITE_URL } from '../../lib/utils'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [services, locations, posts] = await Promise.all([
-    getServices(),
-    getLocations(),
-    getPosts(200),
-  ])
+  // Tolerate an unseeded/empty DB at build time — fall back to static routes only.
+  let services: Awaited<ReturnType<typeof getServices>> = []
+  let locations: Awaited<ReturnType<typeof getLocations>> = []
+  let posts: Awaited<ReturnType<typeof getPosts>> = []
+  try {
+    ;[services, locations, posts] = await Promise.all([getServices(), getLocations(), getPosts(200)])
+  } catch {
+    /* DB not ready — static paths still emitted below */
+  }
 
   const staticPaths = [
     '',
