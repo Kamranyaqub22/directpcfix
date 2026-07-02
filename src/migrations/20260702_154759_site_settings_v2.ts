@@ -7,6 +7,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.run(sql`ALTER TABLE \`site_settings\` ADD \`emergency_phone_e164\` text DEFAULT '+447405119098';`)
   await db.run(sql`ALTER TABLE \`site_settings\` ADD \`hero_heading_line1\` text DEFAULT 'Computer problems?';`)
   await db.run(sql`ALTER TABLE \`site_settings\` ADD \`hero_heading_line2\` text DEFAULT 'Consider them fixed.';`)
+  await db.run(sql`ALTER TABLE \`site_settings\` DROP COLUMN \`hero_heading\`;`)
 }
 
 export async function down({ db }: MigrateDownArgs): Promise<void> {
@@ -14,4 +15,5 @@ export async function down({ db }: MigrateDownArgs): Promise<void> {
   await db.run(sql`ALTER TABLE \`site_settings\` DROP COLUMN \`emergency_phone_e164\`;`)
   await db.run(sql`ALTER TABLE \`site_settings\` DROP COLUMN \`hero_heading_line1\`;`)
   await db.run(sql`ALTER TABLE \`site_settings\` DROP COLUMN \`hero_heading_line2\`;`)
+  await db.run(sql`ALTER TABLE \`site_settings\` ADD \`hero_heading\` text DEFAULT 'Computer problems? Consider them fixed.';`)
 }
