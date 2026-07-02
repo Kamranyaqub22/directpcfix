@@ -7,6 +7,7 @@ import { RichText } from '../../../../components/RichText'
 import { PageHeader } from '../../../../components/PageHeader'
 import { EnquiryForm } from '../../../../components/EnquiryForm'
 import { FaqAccordion } from '../../../../components/FaqAccordion'
+import { LocationMap } from '../../../../components/LocationMap'
 import { StructuredData } from '../../../../components/StructuredData'
 import { areaBusinessSchema, faqSchema } from '../../../../lib/schema'
 import { tokens } from '../../../../lib/utils'
@@ -117,6 +118,8 @@ export default async function LocationDetailPage({ params }: Params) {
               </Link>
             ))}
           </div>
+
+          <LocationMap lat={location.lat} lng={location.lng} name={location.name} />
 
           {localFaqs.length > 0 && (
             <div className="mt-12">

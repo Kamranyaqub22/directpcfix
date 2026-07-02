@@ -21,7 +21,7 @@ export function Logo({ variant = 'dark' }: { variant?: 'dark' | 'light' }) {
           Direct<span className="text-gold-500">Pc</span>Fix
         </span>
         <span className={`text-[0.68rem] font-medium tracking-wide ${subColor}`}>
-          Computer &amp; Laptop Repair
+          Mac and Laptop Repair
         </span>
       </span>
     </Link>

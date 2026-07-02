@@ -75,6 +75,8 @@ export async function submitEnquiry(
       },
     }
 
+    // Saving the enquiry is the part that must succeed — this is the source of
+    // truth (visible in /admin) and is what the "success" message promises.
     const payload = await getClient()
     await payload.create({ collection: 'enquiries', data, overrideAccess: true })
 
@@ -92,11 +94,18 @@ export async function submitEnquiry(
       data.meta.sourcePage ? `\n(Sent from ${data.meta.sourcePage})` : null,
     ].filter(Boolean)
 
-    await sendEnquiryEmail({
-      subject: `${TYPE_LABELS[type]} — ${name}`,
-      text: lines.join('\n'),
-      replyTo: email,
-    })
+    // Emailing is a notification, not the source of truth — a bad SMTP
+    // password or a blocked port must not make a successfully-saved enquiry
+    // look like a failure to the customer.
+    try {
+      await sendEnquiryEmail({
+        subject: `${TYPE_LABELS[type]} — ${name}`,
+        text: lines.join('\n'),
+        replyTo: email,
+      })
+    } catch (mailErr) {
+      console.error('sendEnquiryEmail failed (enquiry was still saved):', mailErr)
+    }
 
     return {
       status: 'success',

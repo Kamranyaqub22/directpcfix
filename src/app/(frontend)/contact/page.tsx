@@ -64,7 +64,16 @@ export default async function ContactPage() {
                   </li>
                 ))}
               </ul>
-              {settings.hoursNote && <p className="mt-2 text-xs text-ink-500">{settings.hoursNote}</p>}
+              {settings.hoursNote && (
+                <p className="mt-2 text-xs text-ink-500">
+                  {settings.hoursNote}
+                  {settings.emergencyPhone && (
+                    <>
+                      : <a href={`tel:${settings.emergencyPhoneE164 || ''}`} className="font-semibold text-brand-700">{settings.emergencyPhone}</a>
+                    </>
+                  )}
+                </p>
+              )}
             </div>
           </div>
 

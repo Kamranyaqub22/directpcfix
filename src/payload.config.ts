@@ -17,6 +17,23 @@ import { Enquiries } from './collections/Enquiries'
 import { SiteSettings } from './globals/SiteSettings'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
+const projectRoot = path.resolve(dirname, '..')
+
+/**
+ * Resolve a `file:` DB URL to an absolute path anchored to the project root
+ * (not `process.cwd()`). Without this, a relative DATABASE_URI can point at
+ * two different files if the build step and the running server process use
+ * different working directories — which silently produces an empty/unmigrated
+ * database at runtime (e.g. "no such table" errors on form submission) even
+ * though the build succeeded.
+ */
+function resolveDbUrl(raw: string | undefined): string {
+  const value = raw || 'file:./directpcfix.db'
+  if (!value.startsWith('file:')) return value
+  const filePath = value.slice('file:'.length)
+  if (path.isAbsolute(filePath)) return value
+  return `file:${path.resolve(projectRoot, filePath)}`
+}
 
 export default buildConfig({
   admin: {
@@ -45,7 +62,7 @@ export default buildConfig({
   },
   db: sqliteAdapter({
     client: {
-      url: process.env.DATABASE_URI || 'file:./directpcfix.db',
+      url: resolveDbUrl(process.env.DATABASE_URI),
     },
     // Dev auto-syncs the schema (push). Production uses committed migrations
     // (`npm run migrate`), so push stays off there.

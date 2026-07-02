@@ -137,9 +137,6 @@ export function serviceSchema(settings: SiteSetting, service: Service, areas: st
       telephone: settings.phone,
     },
     areaServed: areas.length ? areas.map((name) => ({ '@type': 'City', name })) : settings.areasServed,
-    ...(service.startingPrice
-      ? { offers: { '@type': 'Offer', priceCurrency: 'GBP', description: service.startingPrice } }
-      : {}),
   }
 }
 

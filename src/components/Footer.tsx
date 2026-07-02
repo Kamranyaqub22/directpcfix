@@ -86,6 +86,14 @@ export function Footer({
                 .map((h) => (h.closed ? `${h.day}: Closed` : `${h.day}: ${h.open}–${h.close}`))
                 .join(' · ')}
             </li>
+            {settings.emergencyPhone && (
+              <li className="text-brand-200">
+                {settings.hoursNote || '24/7 emergency support'}:{' '}
+                <a href={`tel:${settings.emergencyPhoneE164 || ''}`} className="font-semibold text-white hover:text-gold-300">
+                  {settings.emergencyPhone}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

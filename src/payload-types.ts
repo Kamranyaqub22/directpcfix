@@ -947,7 +947,7 @@ export interface SiteSetting {
   phoneE164?: string | null;
   email: string;
   /**
-   * Optional WhatsApp number (E.164).
+   * WhatsApp number in E.164 (used by the floating WhatsApp button), e.g. "+447405119098".
    */
   whatsapp?: string | null;
   street?: string | null;
@@ -974,7 +974,19 @@ export interface SiteSetting {
       }[]
     | null;
   hoursNote?: string | null;
-  heroHeading?: string | null;
+  /**
+   * Display format for the 24/7 emergency mobile number.
+   */
+  emergencyPhone?: string | null;
+  /**
+   * Dialable format, e.g. "+447405119098".
+   */
+  emergencyPhoneE164?: string | null;
+  /**
+   * Displayed as exactly 2 lines — keep each line short.
+   */
+  heroHeadingLine1?: string | null;
+  heroHeadingLine2?: string | null;
   heroSubheading?: string | null;
   heroImage?: (number | null) | Media;
   usps?:
@@ -1032,7 +1044,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   hoursNote?: T;
-  heroHeading?: T;
+  emergencyPhone?: T;
+  emergencyPhoneE164?: T;
+  heroHeadingLine1?: T;
+  heroHeadingLine2?: T;
   heroSubheading?: T;
   heroImage?: T;
   usps?:

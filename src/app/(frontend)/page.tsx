@@ -39,7 +39,9 @@ export default async function HomePage() {
               Worcester Park · Surrey · Central London
             </span>
             <h1 className="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-              {settings.heroHeading || 'Computer problems? Consider them fixed.'}
+              {settings.heroHeadingLine1 || 'Computer problems?'}
+              <br />
+              {settings.heroHeadingLine2 || 'Consider them fixed.'}
             </h1>
             <p className="mt-5 max-w-xl text-lg text-brand-100/90">
               {settings.heroSubheading ||
@@ -80,8 +82,8 @@ export default async function HomePage() {
                 <li className="flex gap-3"><Dot /> Home, office &amp; in-store repairs</li>
                 <li className="flex gap-3"><Dot /> Fully qualified, experienced technicians</li>
               </ul>
-              <Link href="/contact" className="btn btn-ghost mt-5 w-full text-sm">
-                Get a free quote
+              <Link href="/book" className="btn btn-ghost mt-5 w-full text-sm">
+                Book a Repair
               </Link>
             </div>
           </Reveal>
@@ -172,7 +174,7 @@ export default async function HomePage() {
               </div>
               <div className="grid grid-cols-2 divide-x divide-ink-100">
                 <Stat big="Same day" small="Most repairs" />
-                <Stat big="£0" small="Call-out charge" />
+                <Stat big="No Call-Out" small="Charge, ever" />
                 <Stat big="No fix" small="No fee" />
                 <Stat big="Mon–Sat" small="9am – 7pm" />
               </div>

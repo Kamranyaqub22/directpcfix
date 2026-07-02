@@ -585,12 +585,13 @@ const plans = [
 const faqs = [
   { question: 'Do you really charge no call-out fee?', answer: 'Correct — there is never a charge just for us coming out to you. You only pay for the repair itself, and only once it’s fixed.', category: 'pricing', order: 1 },
   { question: 'What does “no fix, no fee” mean?', answer: 'If we can’t fix your problem, you don’t pay for the labour. It’s our promise that you’re never out of pocket for a repair that didn’t work.', category: 'pricing', order: 2 },
-  { question: 'How quickly can you repair my computer?', answer: 'Most common repairs are completed the same day or next day. We’ll always give you a realistic timeframe when we diagnose the fault.', category: 'repairs', order: 3 },
-  { question: 'Do you come to my home or office?', answer: 'Yes. We offer on-site repairs at your home or workplace across Surrey and Central London, as well as workshop repairs for more complex jobs.', category: 'general', order: 4 },
-  { question: 'Can you recover data from a dead hard drive?', answer: 'In most cases, yes. We recover files from failed, formatted and deleted drives, SSDs, memory cards and USB sticks. If we can’t recover your data, there’s no fee.', category: 'data', order: 5 },
-  { question: 'Which brands do you repair?', answer: 'All major makes — Apple, Dell, HP, Lenovo, Acer, Asus, Samsung and Microsoft, plus custom-built PCs and gaming rigs.', category: 'repairs', order: 6 },
-  { question: 'What are your opening hours?', answer: 'We’re open Monday to Saturday, 9am to 7pm. Emergency out-of-hours support is available on request.', category: 'general', order: 7 },
-  { question: 'How do I book a repair?', answer: 'Call us on 0208 616 0663 or use the online booking form — it takes under a minute and we’ll confirm your appointment quickly.', category: 'booking', order: 8 },
+  { question: 'How much do you charge for labour?', answer: 'Our standard labour rate is £120 per hour. We always agree the likely cost with you before any work begins, so there are never any surprises — any parts required are quoted separately.', category: 'pricing', order: 3 },
+  { question: 'How quickly can you repair my computer?', answer: 'Most common repairs are completed the same day or next day. We’ll always give you a realistic timeframe when we diagnose the fault.', category: 'repairs', order: 4 },
+  { question: 'Do you come to my home or office?', answer: 'Yes. We offer on-site repairs at your home or workplace across Surrey and Central London, as well as workshop repairs for more complex jobs.', category: 'general', order: 5 },
+  { question: 'Can you recover data from a dead hard drive?', answer: 'In most cases, yes. We recover files from failed, formatted and deleted drives, SSDs, memory cards and USB sticks. If we can’t recover your data, there’s no fee.', category: 'data', order: 6 },
+  { question: 'Which brands do you repair?', answer: 'All major makes — Apple, Dell, HP, Lenovo, Acer, Asus, Samsung and Microsoft, plus custom-built PCs and gaming rigs.', category: 'repairs', order: 7 },
+  { question: 'What are your opening hours?', answer: 'We’re open Monday to Saturday, 9am to 7pm. 24/7 emergency support is available on 07405 119098.', category: 'general', order: 8 },
+  { question: 'How do I book a repair?', answer: 'Call us on 0208 616 0663 or use the online booking form — it takes under a minute and we’ll confirm your appointment quickly.', category: 'booking', order: 9 },
 ]
 
 // NOTE: Replace these with genuine Google Business Profile reviews before launch.
@@ -672,6 +673,12 @@ export async function seed(payload: Awaited<ReturnType<typeof getPayload>>) {
     data: {
       email: 'directpcfix@gmail.com',
       tagline: 'No Fix, No Fee & No Call-Out Charge — computer repair you can trust',
+      heroHeadingLine1: 'Computer problems?',
+      heroHeadingLine2: 'Consider them fixed.',
+      whatsapp: '+447405119098',
+      hoursNote: '24/7 emergency support',
+      emergencyPhone: '07405 119098',
+      emergencyPhoneE164: '+447405119098',
       lat: 51.3796,
       lng: -0.2489,
       aggregateRating: { value: null, count: null },

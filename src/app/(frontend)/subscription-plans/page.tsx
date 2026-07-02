@@ -13,13 +13,6 @@ export const metadata: Metadata = buildMetadata({
   path: '/subscription-plans',
 })
 
-const periodLabel: Record<string, string> = {
-  month: '/mo',
-  quarter: '/qtr',
-  year: '/yr',
-  once: '',
-}
-
 export default async function CarePlansPage() {
   const [plans, settings] = await Promise.all([getPlans(), getSiteSettings()])
 
@@ -51,10 +44,6 @@ export default async function CarePlansPage() {
                   )}
                   <h2 className="text-lg font-semibold text-brand-900">{p.name}</h2>
                   {p.tagline && <p className="mt-1 text-sm text-ink-500">{p.tagline}</p>}
-                  <div className="mt-4 flex items-baseline gap-1">
-                    <span className="font-heading text-4xl font-bold text-brand-900">{p.price}</span>
-                    <span className="text-sm text-ink-500">{periodLabel[p.period || 'month']}</span>
-                  </div>
                   <ul className="mt-6 flex-1 space-y-3">
                     {(p.features ?? []).map((f) => (
                       <li key={f.id ?? f.text} className="flex items-start gap-2.5 text-sm text-ink-700">

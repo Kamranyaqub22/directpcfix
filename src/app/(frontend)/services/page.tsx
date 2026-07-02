@@ -49,9 +49,6 @@ export default async function ServicesPage() {
                   <div className="flex flex-1 flex-col p-6">
                     <h2 className="text-lg font-semibold text-brand-900">{s.title}</h2>
                     <p className="mt-2 flex-1 text-sm text-ink-600">{s.summary}</p>
-                    {s.startingPrice && (
-                      <span className="mt-3 text-sm font-semibold text-brand-700">{s.startingPrice}</span>
-                    )}
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
                       Learn more
                       <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

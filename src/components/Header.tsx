@@ -10,6 +10,7 @@ const NAV = [
   { href: '/locations', label: 'Areas We Cover' },
   { href: '/subscription-plans', label: 'Care Plans' },
   { href: '/blog', label: 'Advice' },
+  { href: '/faqs', label: 'FAQs' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]

@@ -31,7 +31,12 @@ export const SiteSettings: GlobalConfig = {
               admin: { description: 'Dialable format for click-to-call links, e.g. "+442086160663".' },
             },
             { name: 'email', type: 'email', required: true, defaultValue: 'directpcfix@gmail.com' },
-            { name: 'whatsapp', type: 'text', admin: { description: 'Optional WhatsApp number (E.164).' } },
+            {
+              name: 'whatsapp',
+              type: 'text',
+              defaultValue: '+447405119098',
+              admin: { description: 'WhatsApp number in E.164 (used by the floating WhatsApp button), e.g. "+447405119098".' },
+            },
           ],
         },
         {
@@ -83,14 +88,43 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'hoursNote',
               type: 'text',
-              defaultValue: '24/7 emergency support available on request',
+              defaultValue: '24/7 emergency support',
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'emergencyPhone',
+                  type: 'text',
+                  defaultValue: '07405 119098',
+                  admin: { width: '50%', description: 'Display format for the 24/7 emergency mobile number.' },
+                },
+                {
+                  name: 'emergencyPhoneE164',
+                  type: 'text',
+                  defaultValue: '+447405119098',
+                  admin: { width: '50%', description: 'Dialable format, e.g. "+447405119098".' },
+                },
+              ],
             },
           ],
         },
         {
           label: 'Hero & USPs',
           fields: [
-            { name: 'heroHeading', type: 'text', defaultValue: 'Computer problems? Consider them fixed.' },
+            {
+              name: 'heroHeadingLine1',
+              type: 'text',
+              label: 'Hero heading — line 1',
+              defaultValue: 'Computer problems?',
+              admin: { description: 'Displayed as exactly 2 lines — keep each line short.' },
+            },
+            {
+              name: 'heroHeadingLine2',
+              type: 'text',
+              label: 'Hero heading — line 2',
+              defaultValue: 'Consider them fixed.',
+            },
             {
               name: 'heroSubheading',
               type: 'textarea',

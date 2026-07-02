@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       <StructuredData data={serviceSchema(settings, service, areaNames)} />
       {pageFaqs.length > 0 && <StructuredData data={faqSchema(pageFaqs)} />}
       <PageHeader
-        eyebrow={service.startingPrice ?? 'Repair & IT service'}
+        eyebrow="Repair & IT service"
         title={service.title}
         subtitle={service.summary}
         crumbs={[
@@ -129,11 +129,11 @@ export default async function ServiceDetailPage({ params }: Params) {
           </div>
 
           <div className="mt-6 rounded-2xl bg-brand-950 p-6 text-white">
-            <h3 className="font-heading text-base font-semibold text-white">Quick quote</h3>
+            <h3 className="font-heading text-base font-semibold text-white">Book Repair</h3>
             <p className="mt-1 text-sm text-brand-100/90">Tell us what's wrong — we'll get back the same working day.</p>
           </div>
           <div className="mt-3">
-            <EnquiryForm variant="quote" defaultService={service.title} submitLabel="Get a free quote" />
+            <EnquiryForm variant="quote" defaultService={service.title} submitLabel="Book Repair" />
           </div>
         </aside>
       </section>
