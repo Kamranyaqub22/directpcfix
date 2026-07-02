@@ -1,0 +1,61 @@
+import type { Metadata } from 'next'
+import { Inter, Sora } from 'next/font/google'
+import Link from 'next/link'
+import './globals.css'
+import { Header } from '../../components/Header'
+import { Footer } from '../../components/Footer'
+import { StructuredData } from '../../components/StructuredData'
+import { getSiteSettings, getServices, getLocations } from '../../lib/data'
+import { localBusinessSchema } from '../../lib/schema'
+import { SITE_URL } from '../../lib/utils'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' })
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Direct Pc Fix | Computer, Mac & Laptop Repair in Worcester Park, Surrey',
+    template: '%s | Direct Pc Fix',
+  },
+  description:
+    'Fast, friendly PC, Mac & laptop repair across Worcester Park, Surrey & Central London. No fix, no fee. No call-out charge. Call 0208 616 0663.',
+  icons: { icon: '/favicon.svg' },
+}
+
+export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
+  const [settings, services, locations] = await Promise.all([
+    getSiteSettings(),
+    getServices(),
+    getLocations(),
+  ])
+
+  return (
+    <html lang="en-GB" className={`${inter.variable} ${sora.variable}`}>
+      <body>
+        <StructuredData data={localBusinessSchema(settings)} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-800 focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <Header phone={settings.phone} phoneE164={settings.phoneE164 || ''} />
+        <main id="main">{children}</main>
+        <Footer settings={settings} services={services} locations={locations} />
+
+        {/* Mobile sticky call bar */}
+        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-ink-200 bg-white sm:hidden">
+          <a href={`tel:${settings.phoneE164 || ''}`} className="flex items-center justify-center gap-2 py-3 text-sm font-semibold text-brand-800">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h3l1.5 5-2 1.5a11 11 0 0 0 5 5l1.5-2 5 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z" /></svg>
+            Call now
+          </a>
+          <Link href="/book" className="flex items-center justify-center gap-2 bg-gold-400 py-3 text-sm font-semibold text-brand-950">
+            Book a Repair
+          </Link>
+        </div>
+        <div className="h-14 sm:hidden" aria-hidden />
+      </body>
+    </html>
+  )
+}
