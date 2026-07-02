@@ -88,7 +88,7 @@ const paths: Record<IconName, React.ReactNode> = {
 export function ServiceIcon({
   name,
   ...props
-}: { name?: string | null } & SVGProps<SVGSVGElement>) {
+}: { name?: string | null } & Omit<SVGProps<SVGSVGElement>, 'name'>) {
   const key = (name && name in paths ? name : 'wrench') as IconName
   return (
     <svg

@@ -12,7 +12,7 @@ function rich(blocks: Array<{ h?: string; p?: string; ul?: string[] }>) {
     mode: 'normal',
     detail: 0,
   })
-  const children = blocks.flatMap((b) => {
+  const children = blocks.flatMap((b): Record<string, unknown>[] => {
     if (b.h)
       return [
         {
