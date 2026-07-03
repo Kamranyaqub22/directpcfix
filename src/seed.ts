@@ -594,14 +594,20 @@ const faqs = [
   { question: 'How do I book a repair?', answer: 'Call us on 0208 616 0663 or use the online booking form — it takes under a minute and we’ll confirm your appointment quickly.', category: 'booking', order: 9 },
 ]
 
-// NOTE: Replace these with genuine Google Business Profile reviews before launch.
-const testimonials = [
-  { author: 'Sarah M.', location: 'Worcester Park', rating: 5, source: 'google' as const, featured: true, quote: 'Fixed my laptop the same day I called. Friendly, honest and no call-out charge — exactly as promised. Highly recommend.' },
-  { author: 'David P.', location: 'Kingston', rating: 5, source: 'google' as const, featured: true, quote: 'Recovered years of family photos from a hard drive I thought was dead. Absolute lifesaver and very fairly priced.' },
-  { author: 'Priya K.', location: 'Sutton', rating: 5, source: 'google' as const, featured: true, quote: 'My PC was riddled with pop-ups and running like treacle. It came back faster than new and they explained everything clearly.' },
-  { author: 'James T.', location: 'Wimbledon', rating: 5, source: 'google' as const, featured: true, quote: 'Sorted our small office network and set up backups for the whole team. Professional, punctual and no jargon.' },
-  { author: 'Ellen R.', location: 'New Malden', rating: 5, source: 'google' as const, featured: true, quote: 'Cracked MacBook screen replaced beautifully and quickly. Genuinely nice people to deal with.' },
-  { author: 'Mark D.', location: 'Worcester Park', rating: 5, source: 'google' as const, featured: true, quote: 'Upgraded my ageing PC with an SSD and more memory — feels like a brand new machine for a fraction of the cost.' },
+// Genuine Google Business Profile reviews, pasted directly from the listing.
+export const testimonials = [
+  { author: 'Muhammad Kamran Yaqub', rating: 5, source: 'google' as const, featured: true, quote: 'Really happy with the service from Direct PC Fix. They were reliable, turned up when they said they would, and got the job done without any fuss. Pricing was very reasonable too — no hidden charges or surprises. Would definitely recommend them to anyone needing a trustworthy PC repair service.' },
+  { author: 'John Ballantine', rating: 5, source: 'google' as const, featured: true, quote: 'Had a home visit today to transfer files, photos etc from my old desktop machine onto a new laptop. The gentleman that came to do this was very polite and extremely knowledgeable.' },
+  { author: 'Jeffrey de Mesquita', rating: 5, source: 'google' as const, featured: true, quote: 'The man from Direct PC Fix called at my house and we discussed the options with the fault on my laptop. He took it away to examine further, unfortunately it was not economical to repair. He was in communication all the time with regular updates. An all round good service.' },
+  { author: 'Lucas English', rating: 5, source: 'google' as const, featured: true, quote: 'Awesome service, same day fix would recommend 10/10' },
+  { author: 'Noor Haque', rating: 5, source: 'google' as const, featured: false, quote: 'Gill did a good job to fix my laptop. Professional service and very polite. All the way very helpful.' },
+  { author: 'manu pez', rating: 5, source: 'google' as const, featured: true, quote: "Excellent service. Fixed my old MacBook Pro so that it's running as if brand new. Would thoroughly recommend!" },
+  { author: 'Paul Beevers', rating: 5, source: 'google' as const, featured: false, quote: 'Excellent service sorting out my pc and ensuring good backups. Included new backup drive and helpful advice about cleaning up data as well as good housekeeping practice.' },
+  { author: 'Iain S', rating: 5, source: 'google' as const, featured: false, quote: 'HP laptop repair. Tariq is attentive, professional and friendly. Good job done. Recommended.' },
+  { author: 'Michael Mandeville', rating: 5, source: 'google' as const, featured: false, quote: 'First class service a good job done and very friendly' },
+  { author: 'Beverley Ward', rating: 5, source: 'google' as const, featured: false, quote: 'Very efficient and professional would highly recommend Tariq' },
+  { author: 'Sadia Gill', rating: 5, source: 'google' as const, featured: false, quote: 'Very speedy and efficient service.' },
+  { author: 'amir zeeshan', rating: 5, source: 'google' as const, featured: false, quote: 'thanks great work' },
 ]
 
 const posts = [
@@ -681,7 +687,7 @@ export async function seed(payload: Awaited<ReturnType<typeof getPayload>>) {
       emergencyPhoneE164: '+447405119098',
       lat: 51.3796,
       lng: -0.2489,
-      aggregateRating: { value: null, count: null },
+      aggregateRating: { value: 4.9, count: 12 },
       facebook: '',
       googleBusinessUrl: '',
     },
@@ -691,13 +697,12 @@ export async function seed(payload: Awaited<ReturnType<typeof getPayload>>) {
   for (const l of locations) await upsert(payload, 'locations', { name: { equals: l.name } }, l)
   for (const p of plans) await upsert(payload, 'subscription-plans', { name: { equals: p.name } }, { ...p, features: p.features.map((t) => ({ text: t })) })
   for (const f of faqs) await upsert(payload, 'faqs', { question: { equals: f.question } }, f)
-  // Testimonials are NOT seeded — only genuine Google reviews should be published.
-  // Add real reviews in the admin at /admin (Content → Testimonials).
+  for (const t of testimonials) await upsert(payload, 'testimonials', { author: { equals: t.author } }, t)
   for (const p of posts) await upsert(payload, 'posts', { slug: { equals: p.slug } }, { ...p, publishedAt: new Date().toISOString() })
 
   const counts = Object.fromEntries(
     await Promise.all(
-      (['services', 'locations', 'subscription-plans', 'faqs', 'posts'] as const).map(async (c) => {
+      (['services', 'locations', 'subscription-plans', 'faqs', 'testimonials', 'posts'] as const).map(async (c) => {
         const { totalDocs } = await payload.find({ collection: c, limit: 0 })
         return [c, totalDocs] as const
       }),
