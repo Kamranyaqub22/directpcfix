@@ -68,7 +68,7 @@ export default async function HomePage() {
               {rating?.value ? (
                 <div className="flex items-center gap-3 border-b border-ink-100 pb-4">
                   <div className="text-3xl font-bold text-brand-900">{rating.value.toFixed(1)}</div>
-                  <div>
+                  <div className="min-w-0">
                     <Stars value={rating.value} />
                     <p className="text-xs text-ink-500">
                       Based on {rating.count} local reviews
@@ -77,10 +77,10 @@ export default async function HomePage() {
                 </div>
               ) : null}
               <ul className="mt-4 space-y-3 text-sm">
-                <li className="flex gap-3"><Dot /> Same-day &amp; next-day appointments</li>
-                <li className="flex gap-3"><Dot /> Fixed, honest pricing — quoted up front</li>
-                <li className="flex gap-3"><Dot /> Home, office &amp; in-store repairs</li>
-                <li className="flex gap-3"><Dot /> Fully qualified, experienced technicians</li>
+                <li className="flex gap-3"><Dot /> <span className="min-w-0">Same-day &amp; next-day appointments</span></li>
+                <li className="flex gap-3"><Dot /> <span className="min-w-0">Fixed, honest pricing — quoted up front</span></li>
+                <li className="flex gap-3"><Dot /> <span className="min-w-0">Home, office &amp; in-store repairs</span></li>
+                <li className="flex gap-3"><Dot /> <span className="min-w-0">Fully qualified, experienced technicians</span></li>
               </ul>
               <Link href="/book" className="btn btn-ghost mt-5 w-full text-sm">
                 Book a Repair
