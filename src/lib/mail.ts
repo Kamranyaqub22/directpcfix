@@ -32,23 +32,37 @@ export type MailInput = {
   replyTo?: string
 }
 
-export async function sendEnquiryEmail({ subject, text, replyTo }: MailInput): Promise<void> {
-  const to = ENQUIRY_TO || SMTP_USER || 'directpcfix@gmail.com'
+async function send(to: string, subject: string, text: string, replyTo?: string, label = 'email'): Promise<void> {
   const t = getTransporter()
 
   if (!t) {
     // Dev fallback — no SMTP configured.
     console.info(
-      `\n📧 [enquiry email — SMTP not configured, logging only]\nTo: ${to}\nReply-To: ${replyTo ?? '—'}\nSubject: ${subject}\n\n${text}\n`,
+      `\n📧 [${label} — SMTP not configured, logging only]\nTo: ${to}\nReply-To: ${replyTo ?? '—'}\nSubject: ${subject}\n\n${text}\n`,
     )
     return
   }
 
   await t.sendMail({
-    from: `"Direct Pc Fix Website" <${SMTP_USER}>`,
+    from: `"Direct Pc Fix" <${SMTP_USER}>`,
     to,
     replyTo,
     subject,
     text,
   })
+}
+
+export async function sendEnquiryEmail({ subject, text, replyTo }: MailInput): Promise<void> {
+  const to = ENQUIRY_TO || SMTP_USER || 'directpcfix@gmail.com'
+  await send(to, subject, text, replyTo, 'enquiry email')
+}
+
+export type CustomerConfirmationInput = {
+  to: string
+  subject: string
+  text: string
+}
+
+export async function sendCustomerConfirmationEmail({ to, subject, text }: CustomerConfirmationInput): Promise<void> {
+  await send(to, subject, text, ENQUIRY_TO || SMTP_USER || 'directpcfix@gmail.com', 'customer confirmation email')
 }

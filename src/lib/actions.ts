@@ -2,7 +2,7 @@
 
 import { headers } from 'next/headers'
 import { getClient } from './data'
-import { sendEnquiryEmail } from './mail'
+import { sendEnquiryEmail, sendCustomerConfirmationEmail } from './mail'
 import type { Enquiry } from '../payload-types'
 
 export type EnquiryState = {
@@ -28,6 +28,13 @@ const TYPE_LABELS: Record<EnquiryType, string> = {
   quote: 'Quote request',
   subscription: 'Care plan request',
   contact: 'Contact enquiry',
+}
+
+const CONFIRMATION_INTROS: Record<EnquiryType, string> = {
+  booking: "we've received your booking request and will confirm your appointment shortly.",
+  quote: "we've received your quote request and will get back to you shortly with pricing.",
+  subscription: "we've received your care plan request and will be in touch shortly to get you set up.",
+  contact: "we've received your message and will be in touch shortly.",
 }
 
 /**
@@ -105,6 +112,37 @@ export async function submitEnquiry(
       })
     } catch (mailErr) {
       console.error('sendEnquiryEmail failed (enquiry was still saved):', mailErr)
+    }
+
+    // Best-effort confirmation to the customer — never blocks the saved enquiry.
+    if (email) {
+      try {
+        const summaryLines = [
+          data.service ? `Service: ${data.service}` : null,
+          data.device ? `Device:  ${data.device}` : null,
+          data.preferredDate ? `Date:    ${preferredDate}` : null,
+          preferredTime ? `Time:    ${preferredTime}` : null,
+          data.message ? `\nYour message:\n${data.message}` : null,
+        ].filter(Boolean)
+
+        await sendCustomerConfirmationEmail({
+          to: email,
+          subject: `We've received your ${TYPE_LABELS[type].toLowerCase()} — Direct Pc Fix`,
+          text: [
+            `Hi ${name},`,
+            '',
+            `Thanks for contacting Direct Pc Fix — ${CONFIRMATION_INTROS[type]}`,
+            ...(summaryLines.length ? ['', ...summaryLines] : []),
+            '',
+            'If anything is urgent, call us on 0208 616 0663 (or 07405 119098 for emergency support), or reply to this email.',
+            '',
+            'Direct Pc Fix',
+            '166-168 Central Road, Worcester Park, Surrey, KT4 8HQ',
+          ].join('\n'),
+        })
+      } catch (mailErr) {
+        console.error('sendCustomerConfirmationEmail failed (enquiry was still saved):', mailErr)
+      }
     }
 
     return {
