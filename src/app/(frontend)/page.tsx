@@ -38,11 +38,11 @@ export default async function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
               Worcester Park · Surrey · Central London
             </span>
-            <h1 className="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
               {settings.heroHeadingLine1 || 'Computer problems?'}
               <br />
               {settings.heroHeadingLine2 || 'Consider them fixed.'}
-            </h1>
+            </h2>
             <p className="mt-5 max-w-xl text-lg text-brand-100/90">
               {settings.heroSubheading ||
                 'Professional PC, Mac & laptop repair. No fix, no fee. No call-out charge.'}

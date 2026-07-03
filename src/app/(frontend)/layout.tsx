@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Sora } from 'next/font/google'
+import localFont from 'next/font/local'
 import Link from 'next/link'
 import './globals.css'
 import { Header } from '../../components/Header'
@@ -10,8 +10,18 @@ import { getSiteSettings, getServices, getLocations } from '../../lib/data'
 import { localBusinessSchema } from '../../lib/schema'
 import { SITE_URL } from '../../lib/utils'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' })
+const inter = localFont({
+  src: './fonts/Inter-Variable.woff2',
+  weight: '400 700',
+  variable: '--font-inter',
+  display: 'swap',
+})
+const sora = localFont({
+  src: './fonts/Sora-Variable.woff2',
+  weight: '400 700',
+  variable: '--font-sora',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
