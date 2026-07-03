@@ -63,6 +63,8 @@ export default buildConfig({
   db: sqliteAdapter({
     client: {
       url: resolveDbUrl(process.env.DATABASE_URI),
+      // Only set for remote libsql:// URLs (e.g. Turso) — local file: URLs ignore it.
+      ...(process.env.DATABASE_AUTH_TOKEN ? { authToken: process.env.DATABASE_AUTH_TOKEN } : {}),
     },
     // Dev auto-syncs the schema (push). Production uses committed migrations
     // (`npm run migrate`), so push stays off there.
