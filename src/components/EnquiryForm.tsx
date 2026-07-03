@@ -44,11 +44,14 @@ export function EnquiryForm({
     <form action={formAction} className="card space-y-4 p-6 sm:p-8">
       <input type="hidden" name="type" value={variant} />
       <input type="hidden" name="sourcePage" value={sourcePage} />
-      {/* Honeypot */}
+      {/* Honeypot — field name deliberately avoids autofill-triggering words
+          (company/organization/name/etc); browser autofill was silently
+          populating "company" on real submissions, causing them to be
+          dropped as spam. */}
       <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label>
-          Company
-          <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          Leave this field blank
+          <input type="text" name="hp_field" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 

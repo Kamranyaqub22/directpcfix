@@ -48,7 +48,7 @@ export async function submitEnquiry(
 ): Promise<EnquiryState> {
   try {
     // Honeypot — bots fill hidden fields; humans don't.
-    if (str(form, 'company')) return { status: 'success', message: "Thanks — we'll be in touch shortly." }
+    if (str(form, 'hp_field')) return { status: 'success', message: "Thanks — we'll be in touch shortly." }
 
     const rawType = str(form, 'type') as EnquiryType | undefined
     const type: EnquiryType = rawType && VALID_TYPES.includes(rawType) ? rawType : 'contact'
