@@ -474,9 +474,9 @@ export interface Post {
         id?: string | null;
       }[]
     | null;
-  status: 'draft' | 'published';
+  status: 'draft' | 'scheduled' | 'published';
   /**
-   * Publish date shown on the article.
+   * Publish date shown on the article. For "Scheduled" posts, the post goes live automatically once this date/time passes.
    */
   publishedAt?: string | null;
   /**

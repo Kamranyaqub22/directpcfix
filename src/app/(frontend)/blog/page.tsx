@@ -15,6 +15,11 @@ export const metadata: Metadata = buildMetadata({
   path: '/blog',
 })
 
+// Site is otherwise fully static, but scheduled posts need this page to
+// refresh periodically in production so a post goes live on its date
+// without waiting for the next deploy.
+export const revalidate = 3600
+
 function formatDate(value?: string | null) {
   if (!value) return ''
   return new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })

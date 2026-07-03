@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Where } from 'payload'
 import { slugField } from '../fields/slug'
 import { seoField } from '../fields/seo'
 
@@ -6,10 +6,18 @@ import { seoField } from '../fields/seo'
 export const Posts: CollectionConfig = {
   slug: 'posts',
   access: {
-    // Only published posts are public; drafts stay private.
+    // Published posts are always public. Scheduled posts become public once
+    // their publishedAt date has passed — no cron job needed, the query
+    // itself checks the clock. Drafts stay private either way.
     read: ({ req }) => {
       if (req.user) return true
-      return { status: { equals: 'published' } }
+      const where: Where = {
+        or: [
+          { status: { equals: 'published' } },
+          { and: [{ status: { equals: 'scheduled' } }, { publishedAt: { less_than_equal: new Date().toISOString() } }] },
+        ],
+      }
+      return where
     },
   },
   admin: {
@@ -50,6 +58,7 @@ export const Posts: CollectionConfig = {
       admin: { position: 'sidebar' },
       options: [
         { label: 'Draft', value: 'draft' },
+        { label: 'Scheduled', value: 'scheduled' },
         { label: 'Published', value: 'published' },
       ],
     },
@@ -58,8 +67,8 @@ export const Posts: CollectionConfig = {
       type: 'date',
       admin: {
         position: 'sidebar',
-        date: { pickerAppearance: 'dayOnly' },
-        description: 'Publish date shown on the article.',
+        date: { pickerAppearance: 'dayAndTime' },
+        description: 'Publish date shown on the article. For "Scheduled" posts, the post goes live automatically once this date/time passes.',
       },
       hooks: {
         beforeChange: [

@@ -11,6 +11,13 @@ import { buildMetadata } from '../../../../lib/seo'
 
 type Params = { params: Promise<{ slug: string }> }
 
+// Site is otherwise fully static, but scheduled posts need this page to
+// refresh periodically in production so a post goes live on its date
+// without waiting for the next deploy. Also lets a not-yet-built slug
+// (a post whose date passed after the last build) render on demand.
+export const revalidate = 3600
+export const dynamicParams = true
+
 export async function generateStaticParams() {
   try {
     const posts = await getPosts(200)

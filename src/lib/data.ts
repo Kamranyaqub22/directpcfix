@@ -1,6 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
 import { getPayload } from 'payload'
+import type { Where } from 'payload'
 import config from '@payload-config'
 import type {
   Service,
@@ -90,11 +91,21 @@ export const getTestimonials = cache(async (featuredOnly = false): Promise<Testi
   return docs
 })
 
+// A post is publicly visible once it's published, or once a scheduled
+// post's publishedAt date has passed — checked at request time, no
+// background job required to "flip" it live.
+const publicPostWhere: Where = {
+  or: [
+    { status: { equals: 'published' } },
+    { and: [{ status: { equals: 'scheduled' } }, { publishedAt: { less_than_equal: new Date().toISOString() } }] },
+  ],
+}
+
 export const getPosts = cache(async (limit = 50): Promise<Post[]> => {
   const payload = await getClient()
   const { docs } = await payload.find({
     collection: 'posts',
-    where: { status: { equals: 'published' } },
+    where: publicPostWhere,
     sort: '-publishedAt',
     limit,
     depth: 1,
@@ -106,7 +117,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<Post | null> =>
   const payload = await getClient()
   const { docs } = await payload.find({
     collection: 'posts',
-    where: { slug: { equals: slug }, status: { equals: 'published' } },
+    where: { and: [{ slug: { equals: slug } }, publicPostWhere] },
     limit: 1,
     depth: 1,
   })

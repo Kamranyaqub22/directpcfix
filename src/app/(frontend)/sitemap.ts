@@ -2,6 +2,10 @@ import type { MetadataRoute } from 'next'
 import { getServices, getLocations, getPosts } from '../../lib/data'
 import { SITE_URL } from '../../lib/utils'
 
+// Keeps scheduled blog posts appearing in the sitemap on their publish date
+// without waiting for the next deploy — see blog/page.tsx.
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Tolerate an unseeded/empty DB at build time — fall back to static routes only.
   let services: Awaited<ReturnType<typeof getServices>> = []
