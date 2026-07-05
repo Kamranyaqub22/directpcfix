@@ -73,6 +73,7 @@ export async function submitEnquiry(
       phone,
       device: str(form, 'device'),
       service: str(form, 'service'),
+      postcode: str(form, 'postcode'),
       preferredDate: preferredDate ? new Date(preferredDate).toISOString() : undefined,
       preferredTime: preferredTime as Enquiry['preferredTime'],
       message: str(form, 'message'),
@@ -93,6 +94,7 @@ export async function submitEnquiry(
       `Name:    ${name}`,
       phone ? `Phone:   ${phone}` : null,
       email ? `Email:   ${email}` : null,
+      data.postcode ? `Postcode:${data.postcode}` : null,
       data.service ? `Service: ${data.service}` : null,
       data.device ? `Device:  ${data.device}` : null,
       data.preferredDate ? `Date:    ${preferredDate}` : null,
@@ -120,6 +122,7 @@ export async function submitEnquiry(
         const summaryLines = [
           data.service ? `Service: ${data.service}` : null,
           data.device ? `Device:  ${data.device}` : null,
+          data.postcode ? `Postcode:${data.postcode}` : null,
           data.preferredDate ? `Date:    ${preferredDate}` : null,
           preferredTime ? `Time:    ${preferredTime}` : null,
           data.message ? `\nYour message:\n${data.message}` : null,

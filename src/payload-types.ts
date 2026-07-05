@@ -532,6 +532,10 @@ export interface Enquiry {
   phone?: string | null;
   email?: string | null;
   /**
+   * Customer-supplied postcode.
+   */
+  postcode?: string | null;
+  /**
    * Device / brand (booking).
    */
   device?: string | null;
@@ -874,6 +878,7 @@ export interface EnquiriesSelect<T extends boolean = true> {
   name?: T;
   phone?: T;
   email?: T;
+  postcode?: T;
   device?: T;
   service?: T;
   preferredDate?: T;

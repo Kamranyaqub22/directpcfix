@@ -83,18 +83,23 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className={isBooking ? 'grid gap-4 sm:grid-cols-2' : ''}>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="ef-email" className={labelClass}>Email</label>
           <input id="ef-email" name="email" type="email" autoComplete="email" className={inputClass} placeholder="you@example.com" />
         </div>
-        {isBooking && (
-          <div>
-            <label htmlFor="ef-device" className={labelClass}>Device / make</label>
-            <input id="ef-device" name="device" className={inputClass} placeholder="e.g. Dell laptop, MacBook Pro" />
-          </div>
-        )}
+        <div>
+          <label htmlFor="ef-postcode" className={labelClass}>Postcode</label>
+          <input id="ef-postcode" name="postcode" autoComplete="postal-code" className={inputClass} placeholder="e.g. KT4 8HQ" />
+        </div>
       </div>
+
+      {isBooking && (
+        <div>
+          <label htmlFor="ef-device" className={labelClass}>Device / make</label>
+          <input id="ef-device" name="device" className={inputClass} placeholder="e.g. Dell laptop, MacBook Pro" />
+        </div>
+      )}
 
       {!isSubscription && services.length > 0 && (
         <div>

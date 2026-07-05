@@ -39,7 +39,13 @@ export const Enquiries: CollectionConfig = {
         { name: 'phone', type: 'text', admin: { width: '50%' } },
       ],
     },
-    { name: 'email', type: 'email' },
+    {
+      type: 'row',
+      fields: [
+        { name: 'email', type: 'email', admin: { width: '50%' } },
+        { name: 'postcode', type: 'text', admin: { width: '50%', description: 'Customer-supplied postcode.' } },
+      ],
+    },
     {
       type: 'row',
       fields: [
