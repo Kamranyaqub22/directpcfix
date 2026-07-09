@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getSiteSettings, getServices, getTestimonials, getLocations, getFaqs } from '../../lib/data'
@@ -6,6 +7,14 @@ import { Reveal } from '../../components/Reveal'
 import { StructuredData } from '../../components/StructuredData'
 import { faqSchema } from '../../lib/schema'
 import { Stars } from '../../components/Stars'
+import { buildMetadata } from '../../lib/seo'
+
+export const metadata: Metadata = buildMetadata({
+  title: 'Direct Pc Fix | Computer, Mac & Laptop Repair in Worcester Park, Surrey',
+  description:
+    'Fast, friendly PC, Mac & laptop repair across Worcester Park, Surrey & Central London. No fix, no fee. No call-out charge. Call 0208 616 0663.',
+  path: '/',
+})
 
 export default async function HomePage() {
   const [settings, services, testimonials, locations, faqs] = await Promise.all([

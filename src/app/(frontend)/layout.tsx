@@ -6,6 +6,7 @@ import { Header } from '../../components/Header'
 import { Footer } from '../../components/Footer'
 import { WhatsAppWidget } from '../../components/WhatsAppWidget'
 import { StructuredData } from '../../components/StructuredData'
+import { GoogleAnalytics } from '../../components/GoogleAnalytics'
 import { getSiteSettings, getServices, getLocations } from '../../lib/data'
 import { localBusinessSchema } from '../../lib/schema'
 import { SITE_URL } from '../../lib/utils'
@@ -44,6 +45,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   return (
     <html lang="en-GB" className={`${inter.variable} ${sora.variable}`}>
       <body>
+        <GoogleAnalytics id={process.env.NEXT_PUBLIC_GA_ID} />
         <StructuredData data={localBusinessSchema(settings)} />
         <a
           href="#main"
