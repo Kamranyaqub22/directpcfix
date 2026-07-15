@@ -32,6 +32,15 @@ export type MailInput = {
   replyTo?: string
 }
 
+/** ENQUIRY_TO accepts one address or a comma-separated list. */
+function enquiryRecipients(): string[] {
+  const raw = ENQUIRY_TO || SMTP_USER || 'directpcfix@gmail.com'
+  return raw
+    .split(',')
+    .map((a) => a.trim())
+    .filter(Boolean)
+}
+
 async function send(to: string, subject: string, text: string, replyTo?: string, label = 'email'): Promise<void> {
   const t = getTransporter()
 
@@ -53,8 +62,7 @@ async function send(to: string, subject: string, text: string, replyTo?: string,
 }
 
 export async function sendEnquiryEmail({ subject, text, replyTo }: MailInput): Promise<void> {
-  const to = ENQUIRY_TO || SMTP_USER || 'directpcfix@gmail.com'
-  await send(to, subject, text, replyTo, 'enquiry email')
+  await send(enquiryRecipients().join(', '), subject, text, replyTo, 'enquiry email')
 }
 
 export type CustomerConfirmationInput = {
@@ -64,5 +72,6 @@ export type CustomerConfirmationInput = {
 }
 
 export async function sendCustomerConfirmationEmail({ to, subject, text }: CustomerConfirmationInput): Promise<void> {
-  await send(to, subject, text, ENQUIRY_TO || SMTP_USER || 'directpcfix@gmail.com', 'customer confirmation email')
+  // Replies from the customer go to the business inbox only, not the whole list.
+  await send(to, subject, text, enquiryRecipients()[0], 'customer confirmation email')
 }
