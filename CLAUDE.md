@@ -7,8 +7,15 @@ several non-obvious things learned the hard way in this environment.
 
 ## Stack & versions (pinned — do not bump to "latest")
 
-- **Next.js** 16.4.6, React 19.2.9, TypeScript 5.7.3, Node **>= 20.9**
-  (required by Next 16 and sharp 0.35; set in `package.json` `engines`)
+- **Next.js** 16.4.6, React 19.2.9, TypeScript 5.7.3. **Node must be
+  `^22.23.5 || ^24.22.3 || >=26.13.1`** — Payload 3.94's own engines range,
+  stricter than Next 16's (>=20.9). Set in `package.json` `engines`. A
+  Hostinger deploy on Node 20 hung at "Creating an optimized production
+  build"; the Hostinger app must be set to Node 22 or 24.
+- **Build uses webpack** (`next build --webpack`), not Next 16's default
+  Turbopack: Turbopack spawns many worker threads and stalled on
+  Hostinger's process-limited managed Node.js build. `next dev` still uses
+  Turbopack.
 - **Payload CMS** 3.94.2 — every `@payloadcms/*` package and `payload` itself
   are pinned to this exact version in `package.json`. Payload 3.94 only
   supports Next `15.4.x` or `>=16.4.5`; the 15.4 line is unpatched, so Next
