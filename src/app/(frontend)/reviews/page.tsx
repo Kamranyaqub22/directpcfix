@@ -37,7 +37,7 @@ export default async function ReviewsPage() {
         title="What our customers say"
         subtitle="We're proud of our reputation for honest, friendly and reliable service. Here's what local people think."
         crumbs={[{ name: 'Reviews', path: '/reviews' }]}
-        image="/images/about.webp"
+        image="/images/reviews.webp"
         imageAlt="Trusted local computer repair"
       />
 
