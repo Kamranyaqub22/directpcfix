@@ -994,6 +994,128 @@ export const scheduledPosts = [
   },
 ]
 
+// Six additional posts published 1 Dec 2026, added by migration
+// 20261201_090000_more_posts. Cover images: public/images/blog-<slug>.webp.
+export const morePosts = [
+  {
+    title: 'Is it worth repairing an old laptop? A simple way to decide',
+    slug: 'is-it-worth-repairing-an-old-laptop',
+    status: 'published' as const,
+    publishedAt: '2026-12-01T09:00:00.000Z',
+    excerpt: 'Repair or replace? Four honest questions that make the decision much easier — and when we’ll tell you not to bother.',
+    body: rich([
+      { p: 'When a laptop starts misbehaving, the first question most people ask is whether it’s worth fixing at all. There isn’t one answer for every machine, but these four questions get you most of the way there.' },
+      { h: '1. Is the fault in one part, or everywhere?' },
+      { p: 'A single failed part — a battery, a screen, a keyboard, a charging port or a hard drive — is usually a straightforward, worthwhile repair. A laptop with several faults at once, or one that’s had liquid damage across the motherboard, is a different conversation.' },
+      { h: '2. Does it still get security updates?' },
+      { p: 'If your laptop can’t run a version of Windows or macOS that still receives security updates, a repair only buys you time. If it can, a repair (often paired with an SSD upgrade) can give it years more useful life.' },
+      { h: '3. How does the repair compare to a like-for-like replacement?' },
+      { p: 'A common rule of thumb: if the repair costs more than about half of what a comparable replacement would, replacing is usually the better long-term choice. Compare against a similar-spec machine, not the cheapest laptop on the shelf.' },
+      { h: '4. What’s on it?' },
+      { p: 'Sometimes the laptop isn’t the valuable part — the photos, documents and accounts on it are. Even if a machine isn’t worth repairing, we can usually recover your files and move them to a new one.' },
+      { h: 'We’ll tell you straight' },
+      { p: 'If we diagnose a laptop and the repair doesn’t make financial sense, we’ll say so rather than sell you a repair you don’t need. Call 0208 616 0663 or book online for an honest assessment.' },
+    ]),
+    tags: [{ tag: 'Laptops' }, { tag: 'Repairs' }],
+  },
+  {
+    title: 'Spilled a drink on your laptop? Do this in the first five minutes',
+    slug: 'spilled-drink-on-laptop',
+    status: 'published' as const,
+    publishedAt: '2026-12-01T09:05:00.000Z',
+    excerpt: 'Liquid damage is one of the most common repairs we see. What you do straight after the spill makes a huge difference.',
+    body: rich([
+      { p: 'Tea, coffee, water, wine — liquid and laptops don’t mix, but a spill doesn’t have to mean the end of your machine. Acting quickly is the single biggest factor in whether it can be saved.' },
+      { h: 'Straight away' },
+      { ul: ['Unplug the charger and switch the laptop off — hold the power button if you need to. Don’t wait to save your work', 'Disconnect anything plugged in (USB drives, mice, cables)', 'Wipe off any liquid you can see on the outside with a dry cloth or kitchen roll', 'Open the laptop as wide as it will go and stand it upside down in a tent shape so liquid can drain away from the internals'] },
+      { h: 'What not to do' },
+      { ul: ['Don’t switch it back on to "see if it still works" — powering on while wet is what turns a recoverable spill into a dead motherboard', 'Don’t use a hairdryer — heat can push liquid further in and damage components', 'Don’t rely on a bag of rice — it doesn’t draw moisture out of the inside of a laptop and leaves dust and starch behind', 'Don’t assume it’s fine because it dried out — sugary or milky drinks leave residue that causes corrosion days or weeks later'] },
+      { h: 'Get it checked' },
+      { p: 'The sooner a technician can open the laptop, clean the board and check for corrosion, the better the chances of a full recovery — and of getting your data off it. Call us on 0208 616 0663; for urgent cases our emergency line is 07405 119098.' },
+    ]),
+    tags: [{ tag: 'Laptops' }, { tag: 'Liquid Damage' }],
+  },
+  {
+    title: 'Setting up a new computer for an older relative this Christmas',
+    slug: 'setting-up-a-computer-for-an-older-relative',
+    status: 'published' as const,
+    publishedAt: '2026-12-01T09:10:00.000Z',
+    excerpt: 'Giving a laptop or computer as a gift? A little setup before the big day makes it far easier — and safer — to use.',
+    body: rich([
+      { p: 'A new laptop or computer can be a brilliant present for a parent or grandparent — video calls, photos, online shopping. But a machine straight out of the box can be confusing. A bit of preparation goes a long way.' },
+      { h: 'Before you wrap it' },
+      { ul: ['Run all the updates first — a brand-new machine often needs an hour or more of updates, which is the last thing anyone wants on Christmas Day', 'Create their account with a password they’ll actually remember, and write it down somewhere safe at home', 'Remove trial software and pop-ups that come pre-installed — they’re confusing and often look like warnings'] },
+      { h: 'Make it easier to use' },
+      { ul: ['Increase the text size and mouse pointer size in the accessibility settings', 'Put shortcuts to the few things they’ll use — email, the web browser, video calls, photos — front and centre', 'Set the web browser’s home page to something familiar, such as their favourite news site'] },
+      { h: 'Make it safer' },
+      { ul: ['Turn on automatic updates so security fixes install without them having to do anything', 'Set up a simple backup for photos and documents', 'Have a chat about scams: banks, Microsoft and Apple won’t phone out of the blue asking to access their computer'] },
+      { p: 'If you’d rather not do it yourself, we can set up a new computer and transfer files and photos from the old one — at our Worcester Park workshop or in their home. Call 0208 616 0663.' },
+    ]),
+    tags: [{ tag: 'Setup' }, { tag: 'Security' }],
+  },
+  {
+    title: '“Hello, I’m calling from Microsoft”: how tech support scams work',
+    slug: 'tech-support-scam-calls',
+    status: 'published' as const,
+    publishedAt: '2026-12-01T09:15:00.000Z',
+    excerpt: 'Scammers posing as Microsoft, BT or your bank target thousands of people every week. Here’s how to recognise the call — and what to do if you’ve already let them in.',
+    body: rich([
+      { p: 'Tech support scams are among the most common problems we help people with. They usually start with a phone call or a pop-up that looks alarming, and they’re designed to rush you into letting a stranger take control of your computer.' },
+      { h: 'How they usually start' },
+      { ul: ['A cold call claiming to be from Microsoft, Windows, BT, your broadband provider or your bank, saying your computer has a virus or your internet is about to be cut off', 'A full-screen pop-up with a loud alarm, telling you to call a "support" number immediately', 'An email or text about a subscription renewal you don’t recognise, with a number to call to cancel'] },
+      { h: 'The giveaway' },
+      { p: 'Genuine companies don’t phone out of the blue to fix your computer, and they never ask you to install remote access software or buy gift cards. If someone asks you to type a web address so they can "connect" to your machine, hang up.' },
+      { h: 'If you’ve already let them in' },
+      { ul: ['Disconnect from the internet straight away (turn off Wi-Fi or unplug the network cable)', 'Call your bank on the number on the back of your card, or dial 159 to reach your bank safely, and tell them what happened', 'Change your email and online banking passwords from a different device', 'Report it to Action Fraud', 'Have the computer checked — scammers often leave remote access software installed so they can come back'] },
+      { p: 'We can check your computer for anything left behind, remove it, and make sure your accounts are secure. Call 0208 616 0663 — and remember, we’ll never cold call you.' },
+    ]),
+    tags: [{ tag: 'Security' }, { tag: 'Scams' }],
+  },
+  {
+    title: 'Buying a used or refurbished laptop? Check these 8 things first',
+    slug: 'buying-a-used-laptop-checklist',
+    status: 'published' as const,
+    publishedAt: '2026-12-01T09:20:00.000Z',
+    excerpt: 'A second-hand laptop can be great value — or someone else’s problem. A quick checklist before you hand over any money.',
+    body: rich([
+      { p: 'Used and refurbished laptops can offer excellent value, but a few minutes of checking can save you from buying a machine with hidden faults — or one that’s still locked to its previous owner.' },
+      { h: 'The checklist' },
+      { ul: [
+        'Battery health — check how long it lasts off the charger, and on a Mac look at the battery condition in System Settings',
+        'Screen — look for dead pixels, bright patches, flickering or lines on a plain white and a plain black background',
+        'Keyboard and trackpad — try every key, and make sure clicks and scrolling are reliable',
+        'Ports — plug something into every USB port and the headphone socket, and check the charger connects firmly',
+        'Activation and firmware locks — on a Mac, make sure Find My and Activation Lock are switched off; on any laptop, make sure there’s no BIOS or firmware password',
+        'Operating system — is it a recent version that still gets security updates, and is Windows properly activated?',
+        'Storage — an SSD makes a huge difference to speed; a slow spinning hard drive is worth factoring into the price',
+        'Proof of ownership — a receipt or original box helps avoid buying a stolen machine',
+      ] },
+      { h: 'Want a second opinion?' },
+      { p: 'If you’ve bought a used laptop and something doesn’t seem right, we can give it a full health check, upgrade it or reset it properly. Call 0208 616 0663.' },
+    ]),
+    tags: [{ tag: 'Laptops' }, { tag: 'Buying Advice' }],
+  },
+  {
+    title: '“Storage almost full”: how to free up space on Windows and Mac',
+    slug: 'free-up-storage-space',
+    status: 'published' as const,
+    publishedAt: '2026-12-01T09:25:00.000Z',
+    excerpt: 'A nearly-full drive slows everything down and can stop updates installing. Here’s where the space usually goes — and how to get it back safely.',
+    body: rich([
+      { p: 'When your computer’s storage gets close to full, everything slows down, updates fail to install and some apps stop working properly. The good news is that the space is usually being taken up by a few predictable things.' },
+      { h: 'On Windows' },
+      { ul: ['Open Settings → System → Storage to see what’s using the most space', 'Turn on Storage Sense to clear temporary files and empty the Recycle Bin automatically', 'Check your Downloads folder — it quietly fills up with installers and old files', 'Uninstall apps and games you no longer use from Settings → Apps'] },
+      { h: 'On a Mac' },
+      { ul: ['Open System Settings → General → Storage for a breakdown and recommendations', 'Empty the Bin and check the Downloads folder', 'If you use iCloud Photos, "Optimise Mac Storage" keeps smaller copies on the Mac and the full-size originals in iCloud'] },
+      { h: 'Be careful with' },
+      { ul: ['"Cleaner" apps that promise to free up gigabytes — many are unnecessary, and some are adware', 'Deleting files from system folders you don’t recognise', 'Moving photos to an external drive without a second backup — if that drive fails, they’re gone'] },
+      { h: 'Still short of space?' },
+      { p: 'If you’ve tidied up and you’re still running low, a larger SSD is often a straightforward upgrade, and we’ll move everything across for you. Call 0208 616 0663 for advice.' },
+    ]),
+    tags: [{ tag: 'Maintenance' }, { tag: 'Performance' }],
+  },
+]
+
 async function upsert(payload: Awaited<ReturnType<typeof getPayload>>, collection: any, where: any, data: any) {
   const existing = await payload.find({ collection, where, limit: 1 })
   if (existing.docs.length) {
@@ -1041,7 +1163,7 @@ export async function seed(payload: Awaited<ReturnType<typeof getPayload>>) {
   for (const p of plans) await upsert(payload, 'subscription-plans', { name: { equals: p.name } }, { ...p, features: p.features.map((t) => ({ text: t })) })
   for (const f of faqs) await upsert(payload, 'faqs', { question: { equals: f.question } }, f)
   for (const t of testimonials) await upsert(payload, 'testimonials', { author: { equals: t.author } }, t)
-  for (const p of [...posts, ...scheduledPosts])
+  for (const p of [...posts, ...scheduledPosts, ...morePosts])
     await upsert(payload, 'posts', { slug: { equals: p.slug } }, { ...p, publishedAt: 'publishedAt' in p ? p.publishedAt : new Date().toISOString() })
 
   const counts = Object.fromEntries(
