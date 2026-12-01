@@ -1,5 +1,5 @@
 import 'server-only'
-import nodemailer from 'nodemailer'
+import nodemailer, { type Transporter } from 'nodemailer'
 
 /**
  * Sends transactional email via SMTP. When SMTP is not configured (e.g. local
@@ -11,7 +11,7 @@ const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, ENQUIRY_TO } = process.env
 
 const smtpConfigured = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS)
 
-let transporter: nodemailer.Transporter | null = null
+let transporter: Transporter | null = null
 function getTransporter() {
   if (!smtpConfigured) return null
   if (!transporter) {

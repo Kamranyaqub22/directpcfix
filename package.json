@@ -1,18 +1,14 @@
 {
   "name": "directpcfix",
   "version": "1.0.0",
-  "description": "Direct Pc Fix — modern, SEO-first computer repair website (Next.js + Payload CMS)",
+  "description": "Direct Pc Fix \u2014 modern, SEO-first computer repair website (Next.js + Payload CMS)",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=20.9.0"
-  },
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "prebuild": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "lint": "next lint",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "seed": "cross-env NODE_ENV=development NODE_OPTIONS=--no-deprecation payload run src/seed.ts",
@@ -21,28 +17,37 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload"
   },
   "dependencies": {
-    "@payloadcms/db-sqlite": "3.85.2",
-    "@payloadcms/next": "3.85.2",
-    "@payloadcms/payload-cloud": "3.85.2",
-    "@payloadcms/richtext-lexical": "3.85.2",
-    "@payloadcms/ui": "3.85.2",
-    "cross-env": "^7.0.3",
+    "@payloadcms/db-sqlite": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/payload-cloud": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/ui": "3.94.2",
+    "cross-env": "^10.1.0",
     "graphql": "^16.9.0",
-    "next": "15.4.11",
-    "nodemailer": "^6.9.16",
-    "payload": "3.85.2",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "sharp": "0.34.2"
+    "next": "16.4.6",
+    "nodemailer": "^10.6.2",
+    "payload": "3.94.2",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.11",
     "@types/node": "^22.10.5",
-    "@types/nodemailer": "^6.4.17",
-    "@types/react": "19.1.8",
-    "@types/react-dom": "19.1.6",
-    "postcss": "^8.5.6",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "postcss": "^8.5.23",
     "tailwindcss": "^4.1.11",
     "typescript": "5.7.3"
+  },
+  "overrides": {
+    "happy-dom": "21.0.4",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }
