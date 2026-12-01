@@ -7,14 +7,24 @@ several non-obvious things learned the hard way in this environment.
 
 ## Stack & versions (pinned — do not bump to "latest")
 
-- **Next.js** 15.4.11, React 19.1.0, TypeScript 5.7.3
-- **Payload CMS** 3.85.2 — every `@payloadcms/*` package and `payload` itself
-  are pinned to this exact version in `package.json`. They were previously
-  `"latest"`, which silently drifted ahead of the auto-generated route files
-  (`src/app/(payload)/...`) and broke `next build` with import errors
-  (`GRAPHQL_OPTIONS` / `handleServerFunctions` not exported). If you ever
-  bump these, regenerate/fix those files against the new API — see git log
-  commit `6bfaac2` for exactly what changed last time.
+- **Next.js** 16.4.6, React 19.2.9, TypeScript 5.7.3, Node **>= 20.9**
+  (required by Next 16 and sharp 0.35; set in `package.json` `engines`)
+- **Payload CMS** 3.94.2 — every `@payloadcms/*` package and `payload` itself
+  are pinned to this exact version in `package.json`. Payload 3.94 only
+  supports Next `15.4.x` or `>=16.4.5`; the 15.4 line is unpatched, so Next
+  stays on 16.4.x. When bumping Payload: (1) check its `next`/`react` peer
+  ranges, (2) run `generate:types` and diff `payload-types.ts` for new
+  fields — any new column needs a hand-written migration (see gotcha 3);
+  3.94 added `users.reset_password_requested_at`, (3) historically the
+  auto-generated route files in `src/app/(payload)/` have also needed
+  fixing (commit `6bfaac2`).
+- **Security upgrade Dec 2026** (commit "Security: upgrade Next.js 16.4..."):
+  `npm audit` went from 28 vulnerable packages (3 critical) to 0.
+  `package.json` `overrides` force `happy-dom@21.0.4` (via
+  `@lexical/headless`) and `esbuild@0.25.12` under drizzle-kit's deprecated
+  `@esbuild-kit/core-utils` — no upstream fix existed. Remove them once
+  Payload/lexical/drizzle-kit ship patched versions. There is no `lint`
+  script: Next 16 removed `next lint`.
 - **DB**: SQLite via `@payloadcms/db-sqlite` (libsql driver). File lives at
   project root, `directpcfix.db` (gitignored).
 - **Styling**: Tailwind v4 (`@theme` in `globals.css`), custom navy/gold
@@ -75,14 +85,16 @@ See `.env.example` for the full annotated list. Key ones:
    is wired into `package.json`'s `prebuild` hook, so plain `npm run build`
    handles it automatically.
 
-3. **Migration order matters and is NOT inferred from filenames** — it's the
-   array order in `src/migrations/index.ts`. Any migration that writes to a
-   new column (like the seed migration writing `heroHeadingLine1`) must be
-   listed *after* the migration that adds that column, or it'll fail with
-   "no such column" on a fresh database. Current order: `initial` (base
-   schema) → `site_settings_v2` (adds emergency phone + hero line fields) →
-   `seed` (populates everything, using the fields from both prior steps).
-
+3. **Migration order = FILENAME order, not `index.ts` order.** `payload
+   migrate` (`readMigrationFiles`) reads `src/migrations/*.ts` sorted by
+   filename and ignores `index.ts` (which nothing in the config uses —
+   keep it in sync anyway). It runs every file whose name isn't recorded in
+   `payload_migrations`, wherever it sorts — so a migration named to sort
+   *earlier* still runs on existing databases. Any migration that adds a
+   column the seed writes or that Payload reads on user/doc queries must
+   sort *before* `20260702_154800_seed`, e.g.
+   `20260702_154759b_payload_3_94.ts`. Otherwise fresh databases fail with
+   "no such column".
 4. **Payload's camelCase→snake_case column naming drops the underscore
    before a bare trailing digit.** `heroHeadingLine1` → `hero_heading_line1`
    (NOT `hero_heading_line_1`). Get this wrong and Payload's dev-mode
