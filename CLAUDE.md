@@ -28,9 +28,12 @@ several non-obvious things learned the hard way in this environment.
 - **Security upgrade Dec 2026** (commit "Security: upgrade Next.js 16.4..."):
   `npm audit` went from 28 vulnerable packages (3 critical) to 0.
   `package.json` `overrides` force `happy-dom@21.0.4` (via
-  `@lexical/headless`) and `esbuild@0.25.12` under drizzle-kit's deprecated
-  `@esbuild-kit/core-utils` — no upstream fix existed. Remove them once
-  Payload/lexical/drizzle-kit ship patched versions. There is no `lint`
+  `@lexical/headless`), `esbuild@0.28.2` everywhere (drizzle-kit pins
+  ^0.25; Hostinger's scanner flags 0.25.x for a since-withdrawn advisory)
+  and `dompurify@3.5.0` (monaco-editor pins 3.4.17). Remove them once
+  Payload/lexical/drizzle-kit/monaco ship patched versions. Hostinger's
+  scanner also auto-opens "patch vulnerabilities" PRs that bump only some
+  Payload packages and skip the lockfile — don't merge those. There is no `lint`
   script: Next 16 removed `next lint`.
 - **DB**: SQLite via `@payloadcms/db-sqlite` (libsql driver). File lives at
   project root, `directpcfix.db` (gitignored).
