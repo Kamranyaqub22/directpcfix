@@ -47,7 +47,7 @@ export default async function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
               Worcester Park · Surrey · Central London
             </span>
-            <h2 className="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl lg:text-nowrap">
               {settings.heroHeadingLine1 || 'Computer problems?'}
               <br />
               {settings.heroHeadingLine2 || 'Consider them fixed.'}
