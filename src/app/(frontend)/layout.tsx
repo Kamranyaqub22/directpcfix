@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | Direct Pc Fix',
   },
   description:
-    'Fast, friendly PC, Mac & laptop repair across Worcester Park, Surrey & Central London. No fix, no fee. No call-out charge. Call 0208 616 0663.',
+    'Fast, friendly PC, Mac & laptop repair across Worcester Park, Surrey & Central London. No fix, no fee. No call-out charge. Call 07776 817770.',
   icons: { icon: '/favicon.svg' },
 }
 
@@ -56,7 +56,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <Header phone={settings.phone} phoneE164={settings.phoneE164 || ''} />
         <main id="main">{children}</main>
         <Footer settings={settings} services={services} locations={locations} />
-        <WhatsAppWidget phone={settings.whatsapp || '+447405119098'} />
+        <WhatsAppWidget phone={settings.whatsapp || '+447776817770'} />
 
         {/* Mobile sticky call bar */}
         <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-ink-200 bg-white sm:hidden">

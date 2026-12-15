@@ -232,8 +232,12 @@ src/
 
 - Business name: Direct Pc Fix
 - Address: 166-168 Central Road, Worcester Park, Surrey, KT4 8HQ
-- Landline: 0208 616 0663 (`+442086160663`)
-- Emergency/WhatsApp mobile: 07405 119098 (`+447405119098`)
+- Phone (single number for calls, WhatsApp and 24/7 emergency support):
+  07776 817770 (`+447776817770`). Changed Dec 2026 per explicit request; it
+  replaced BOTH the old landline 0208 616 0663 and the old emergency/WhatsApp
+  mobile 07405 119098 everywhere — don't reintroduce either. Migration
+  `20261215_090000_phone_numbers` rewrote them in the live DB (site settings,
+  location/FAQ/post/service text).
 - Email: directpcfix@gmail.com (business inbox — used sitewide and for
   enquiry delivery; the CMS default and every hardcoded reference were
   migrated off the old `info@directpcfix.co.uk`)

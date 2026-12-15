@@ -7,7 +7,7 @@ import { buildMetadata } from '../../../lib/seo'
 export const metadata: Metadata = buildMetadata({
   title: 'Contact Us',
   description:
-    'Get in touch with Direct Pc Fix in Worcester Park. Call 0208 616 0663, email us, or send a message for a free, no-obligation quote.',
+    'Get in touch with Direct Pc Fix in Worcester Park. Call 07776 817770, email us, or send a message for a free, no-obligation quote.',
   path: '/contact',
 })
 

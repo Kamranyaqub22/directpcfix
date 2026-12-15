@@ -137,7 +137,7 @@ export async function submitEnquiry(
             `Thanks for contacting Direct Pc Fix — ${CONFIRMATION_INTROS[type]}`,
             ...(summaryLines.length ? ['', ...summaryLines] : []),
             '',
-            'If anything is urgent, call us on 0208 616 0663 (or 07405 119098 for emergency support), or reply to this email.',
+            'If anything is urgent, call or WhatsApp us on 07776 817770 (24/7 emergency support), or reply to this email.',
             '',
             'Direct Pc Fix',
             '166-168 Central Road, Worcester Park, Surrey, KT4 8HQ',
@@ -159,7 +159,7 @@ export async function submitEnquiry(
     console.error('submitEnquiry failed:', err)
     return {
       status: 'error',
-      message: 'Something went wrong sending your message. Please call us on 0208 616 0663 instead.',
+      message: 'Something went wrong sending your message. Please call us on 07776 817770 instead.',
     }
   }
 }

@@ -945,16 +945,16 @@ export interface SiteSetting {
   businessName: string;
   tagline?: string | null;
   /**
-   * Display format, e.g. "0208 616 0663".
+   * Display format, e.g. "07776 817770".
    */
   phone: string;
   /**
-   * Dialable format for click-to-call links, e.g. "+442086160663".
+   * Dialable format for click-to-call links, e.g. "+447776817770".
    */
   phoneE164?: string | null;
   email: string;
   /**
-   * WhatsApp number in E.164 (used by the floating WhatsApp button), e.g. "+447405119098".
+   * WhatsApp number in E.164 (used by the floating WhatsApp button), e.g. "+447776817770".
    */
   whatsapp?: string | null;
   street?: string | null;
@@ -986,7 +986,7 @@ export interface SiteSetting {
    */
   emergencyPhone?: string | null;
   /**
-   * Dialable format, e.g. "+447405119098".
+   * Dialable format, e.g. "+447776817770".
    */
   emergencyPhoneE164?: string | null;
   /**

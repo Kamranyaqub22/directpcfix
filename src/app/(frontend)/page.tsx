@@ -12,7 +12,7 @@ import { buildMetadata } from '../../lib/seo'
 export const metadata: Metadata = buildMetadata({
   title: 'Direct Pc Fix | Computer, Mac & Laptop Repair in Worcester Park, Surrey',
   description:
-    'Fast, friendly PC, Mac & laptop repair across Worcester Park, Surrey & Central London. No fix, no fee. No call-out charge. Call 0208 616 0663.',
+    'Fast, friendly PC, Mac & laptop repair across Worcester Park, Surrey & Central London. No fix, no fee. No call-out charge. Call 07776 817770.',
   path: '/',
 })
 

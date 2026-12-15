@@ -6,6 +6,7 @@ import * as migration_20260703_120000_add_reviews from './20260703_120000_add_re
 import * as migration_20260703_130000_blog_calendar from './20260703_130000_blog_calendar';
 import * as migration_20260705_090000_enquiry_postcode from './20260705_090000_enquiry_postcode';
 import * as migration_20261201_090000_more_posts from './20261201_090000_more_posts';
+import * as migration_20261215_090000_phone_numbers from './20261215_090000_phone_numbers';
 
 export const migrations = [
   {
@@ -47,5 +48,10 @@ export const migrations = [
     up: migration_20261201_090000_more_posts.up,
     down: migration_20261201_090000_more_posts.down,
     name: '20261201_090000_more_posts'
+  },
+  {
+    up: migration_20261215_090000_phone_numbers.up,
+    down: migration_20261215_090000_phone_numbers.down,
+    name: '20261215_090000_phone_numbers'
   },
 ];
