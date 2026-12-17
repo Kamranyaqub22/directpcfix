@@ -1,4 +1,5 @@
 import { SITE_URL, tokens } from './utils'
+import { callNumberForLocation } from './phone'
 import type { SiteSetting, Faq, Testimonial, Location, Service } from '../payload-types'
 
 const dayMap: Record<string, string[]> = {
@@ -97,7 +98,7 @@ export function areaBusinessSchema(settings: SiteSetting, location: Location) {
     '@id': `${SITE_URL}/locations/${location.slug}#business`,
     name: `${settings.businessName || 'Direct Pc Fix'} — Computer Repair in ${location.name}`,
     url: `${SITE_URL}/locations/${location.slug}`,
-    telephone: settings.phone,
+    telephone: callNumberForLocation(location, settings).display,
     email: settings.email,
     image: `${SITE_URL}/og-default.png`,
     priceRange: '££',

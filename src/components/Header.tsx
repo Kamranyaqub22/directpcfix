@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { callNumberForPath, type CallNumbers } from '../lib/phone'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Logo } from './Logo'
@@ -15,10 +16,11 @@ const NAV = [
   { href: '/contact', label: 'Contact' },
 ]
 
-export function Header({ phone, phoneE164 }: { phone: string; phoneE164: string }) {
+export function Header({ callNumbers }: { callNumbers: CallNumbers }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const { display: phone, e164: phoneE164 } = callNumberForPath(pathname, callNumbers)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)

@@ -1,15 +1,19 @@
 import Link from 'next/link'
 import { Logo } from './Logo'
+import { CallLink } from './CallLink'
+import type { CallNumbers } from '../lib/phone'
 import type { SiteSetting, Service, Location } from '../payload-types'
 
 export function Footer({
   settings,
   services,
   locations,
+  callNumbers,
 }: {
   settings: SiteSetting
   services: Service[]
   locations: Location[]
+  callNumbers: CallNumbers
 }) {
   const year = new Date().getFullYear()
   return (
@@ -67,9 +71,7 @@ export function Footer({
           <h4 className="footer-h">Get in touch</h4>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
-              <a href={`tel:${settings.phoneE164 || ''}`} className="font-semibold text-white hover:text-gold-300">
-                {settings.phone}
-              </a>
+              <CallLink numbers={callNumbers} className="font-semibold text-white hover:text-gold-300" />
             </li>
             <li>
               <a href={`mailto:${settings.email}`} className="text-brand-200 hover:text-white">

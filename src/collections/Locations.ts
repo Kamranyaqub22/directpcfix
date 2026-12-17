@@ -62,6 +62,17 @@ export const Locations: CollectionConfig = {
       defaultValue: 100,
       admin: { position: 'sidebar', description: 'Lower numbers appear first.' },
     },
+    {
+      name: 'showLandline',
+      type: 'checkbox',
+      label: 'Inside the M25 — show landline',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'When ticked, this area page shows the landline (Site Settings → Landline) as its call number instead of the mobile. WhatsApp always uses the mobile.',
+      },
+    },
     seoField,
   ],
 }

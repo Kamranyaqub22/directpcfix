@@ -30,6 +30,21 @@ export const SiteSettings: GlobalConfig = {
               defaultValue: '+447776817770',
               admin: { description: 'Dialable format for click-to-call links, e.g. "+447776817770".' },
             },
+            {
+              name: 'landline',
+              type: 'text',
+              defaultValue: '0208 616 0663',
+              admin: {
+                description:
+                  'Landline, shown ONLY as the call number on area pages marked "Inside the M25" (Locations). Everywhere else uses the phone above.',
+              },
+            },
+            {
+              name: 'landlineE164',
+              type: 'text',
+              defaultValue: '+442086160663',
+              admin: { description: 'Dialable format of the landline, e.g. "+442086160663".' },
+            },
             { name: 'email', type: 'email', required: true, defaultValue: 'directpcfix@gmail.com' },
             {
               name: 'whatsapp',
@@ -129,7 +144,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'heroSubheading',
               type: 'textarea',
               defaultValue:
-                'Professional PC, Mac & laptop repair across Worcester Park, Surrey and Central London. No fix, no fee. No call-out charge.',
+                'Professional PC, Mac & laptop repair across Surrey and Central London. No fix, no fee. No call-out charge.',
             },
             { name: 'heroImage', type: 'upload', relationTo: 'media' },
             {

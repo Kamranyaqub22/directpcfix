@@ -232,12 +232,20 @@ src/
 
 - Business name: Direct Pc Fix
 - Address: 166-168 Central Road, Worcester Park, Surrey, KT4 8HQ
-- Phone (single number for calls, WhatsApp and 24/7 emergency support):
-  07776 817770 (`+447776817770`). Changed Dec 2026 per explicit request; it
-  replaced BOTH the old landline 0208 616 0663 and the old emergency/WhatsApp
-  mobile 07405 119098 everywhere — don't reintroduce either. Migration
-  `20261215_090000_phone_numbers` rewrote them in the live DB (site settings,
-  location/FAQ/post/service text).
+- Mobile (main number for calls, WhatsApp and 24/7 emergency support):
+  07776 817770 (`+447776817770`). The old mobile 07405 119098 is retired —
+  don't reintroduce it.
+- Landline 0208 616 0663 (`+442086160663`) — shown ONLY as the call number on
+  area pages for areas inside the M25 (per explicit request, Dec 2026).
+  Stored as `SiteSettings.landline`/`landlineE164`; each location has an
+  "Inside the M25" checkbox (`showLandline`). On those pages the header,
+  footer, mobile "Call now" bar, the page's own Call button, its body text and
+  its LocalBusiness `telephone` use the landline (`src/lib/phone.ts`,
+  `components/CallLink.tsx`). WhatsApp and the footer's 24/7 emergency line
+  always stay on the mobile. 55 areas ticked (all London + Surrey towns
+  inside the motorway); outside = Leatherhead, Dorking, Woking, Guildford,
+  Godalming, Farnham. Migrations `20260702_154759c_landline` (columns) and
+  `20261217_090000_landline_inside_m25` (values).
 - Email: directpcfix@gmail.com (business inbox — used sitewide and for
   enquiry delivery; the CMS default and every hardcoded reference were
   migrated off the old `info@directpcfix.co.uk`)

@@ -10,6 +10,7 @@ import { FaqAccordion } from '../../../../components/FaqAccordion'
 import { LocationMap } from '../../../../components/LocationMap'
 import { StructuredData } from '../../../../components/StructuredData'
 import { areaBusinessSchema, faqSchema } from '../../../../lib/schema'
+import { callNumberForLocation } from '../../../../lib/phone'
 import { tokens } from '../../../../lib/utils'
 import { buildMetadata } from '../../../../lib/seo'
 import type { Location } from '../../../../payload-types'
@@ -68,6 +69,7 @@ export default async function LocationDetailPage({ params }: Params) {
   const topServices = services.slice(0, 6)
   const nearby = nearbyAreas(location, allLocations)
   const localFaqs = faqs.slice(0, 5)
+  const callNumber = callNumberForLocation(location, settings)
 
   return (
     <>
@@ -154,7 +156,7 @@ export default async function LocationDetailPage({ params }: Params) {
             <p className="mt-1 text-sm text-ink-600">Same-day & next-day appointments. No call-out charge.</p>
             <div className="mt-4 space-y-2">
               <Link href="/book" className="btn btn-primary w-full text-sm">Book a Repair</Link>
-              <a href={`tel:${settings.phoneE164 || ''}`} className="btn btn-ghost w-full text-sm">Call {settings.phone}</a>
+              <a href={`tel:${callNumber.e164}`} className="btn btn-ghost w-full text-sm">Call {callNumber.display}</a>
             </div>
           </div>
           <div className="mt-6">

@@ -368,6 +368,10 @@ export interface Location {
    */
   order?: number | null;
   /**
+   * When ticked, this area page shows the landline (Site Settings → Landline) as its call number instead of the mobile. WhatsApp always uses the mobile.
+   */
+  showLandline?: boolean | null;
+  /**
    * Optional overrides for search engines and social sharing.
    */
   seo?: {
@@ -785,6 +789,7 @@ export interface LocationsSelect<T extends boolean = true> {
   lat?: T;
   lng?: T;
   order?: T;
+  showLandline?: T;
   seo?:
     | T
     | {
@@ -952,6 +957,14 @@ export interface SiteSetting {
    * Dialable format for click-to-call links, e.g. "+447776817770".
    */
   phoneE164?: string | null;
+  /**
+   * Landline, shown ONLY as the call number on area pages marked "Inside the M25" (Locations). Everywhere else uses the phone above.
+   */
+  landline?: string | null;
+  /**
+   * Dialable format of the landline, e.g. "+442086160663".
+   */
+  landlineE164?: string | null;
   email: string;
   /**
    * WhatsApp number in E.164 (used by the floating WhatsApp button), e.g. "+447776817770".
@@ -1031,6 +1044,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   tagline?: T;
   phone?: T;
   phoneE164?: T;
+  landline?: T;
+  landlineE164?: T;
   email?: T;
   whatsapp?: T;
   street?: T;
